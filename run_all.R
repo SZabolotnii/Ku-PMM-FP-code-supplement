@@ -7,16 +7,23 @@
 # What this does:
 #   1. Regenerate submission figures from stored data (no EstemPMM required).
 #   2. Regenerate LaTeX tables from stored MC summary (no EstemPMM required).
-#   3. Attempt a Lean build (requires Lean 4 + Mathlib — see lean/README below).
+#   3. Optionally run Lean build when PMM_FP_RUN_LEAN=1.
 #
 # EstemPMM package note:
 #   Re-running the full Monte Carlo simulation requires the in-development
 #   EstemPMM R package (feature/fp branch). Stored numerical results in
 #   results/tables/ and data/ replicate all paper tables without re-running MC.
 
-root <- normalizePath(dirname(sys.frame(1)$ofile %||% "."), mustWork = FALSE)
-setwd(root)
 `%||%` <- function(x, y) if (is.null(x)) y else x
+
+script_file <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
+root <- if (!is.null(script_file) && nzchar(script_file)) {
+    dirname(normalizePath(script_file, mustWork = FALSE))
+} else {
+    getwd()
+}
+root <- normalizePath(root, mustWork = TRUE)
+setwd(root)
 
 cat("=== PMM-FP reproducibility check ===\n")
 cat("Working directory:", getwd(), "\n\n")
@@ -41,20 +48,30 @@ tryCatch(
 )
 cat("  Wrote: results/tables/tab_mc_*.{csv,tex}\n\n")
 
-# ── Step 3: Lean build ───────────────────────────────────────────────────────
-cat("Step 3: Lean build (lean/ directory)...\n")
-cat("  Requires: Lean 4 v4.26.0 + Mathlib v4.26.0\n")
-cat("  See lean/lean-toolchain and lean/lakefile.lean\n")
-old_wd <- getwd()
-setwd(file.path(root, "lean"))
-lean_out <- tryCatch(
-    system2("lake", "build", stdout = TRUE, stderr = TRUE),
-    error = function(e) paste("lake not found:", conditionMessage(e))
-)
-writeLines(lean_out, file.path(root, "lean/audit/lake_build_log.txt"))
-setwd(old_wd)
-lean_ok <- !any(grepl("error", lean_out, ignore.case = TRUE))
-cat(if (lean_ok) "  BUILD OK\n" else "  BUILD FAILED — see lean/audit/lake_build_log.txt\n")
+# ── Step 3: Lean build (optional) ────────────────────────────────────────────
+cat("Step 3: Lean build (optional)...\n")
+cat("  Stored audit: lean/audit/lake_build_log.txt\n")
+cat("  To rerun Lean locally: PMM_FP_RUN_LEAN=1 Rscript --vanilla run_all.R\n")
+if (identical(Sys.getenv("PMM_FP_RUN_LEAN"), "1")) {
+    old_wd <- getwd()
+    setwd(file.path(root, "lean"))
+    lean_out <- tryCatch(
+        system2("lake", "build", stdout = TRUE, stderr = TRUE),
+        error = function(e) {
+            out <- paste("lake build failed:", conditionMessage(e))
+            attr(out, "status") <- 1L
+            out
+        }
+    )
+    status <- attr(lean_out, "status")
+    writeLines(lean_out, file.path(root, "lean/audit/lake_build_log.txt"))
+    setwd(old_wd)
+    lean_ok <- is.null(status) || identical(status, 0L)
+    cat(if (lean_ok) "  BUILD OK\n" else "  BUILD FAILED — see lean/audit/lake_build_log.txt\n")
+    if (!lean_ok) quit(status = 1L)
+} else {
+    cat("  Skipped by default to avoid downloading Mathlib during quick checks.\n")
+}
 cat("\n")
 
 # ── Session info ─────────────────────────────────────────────────────────────

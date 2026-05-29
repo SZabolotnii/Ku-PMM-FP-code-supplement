@@ -3,7 +3,7 @@
 Reproducibility supplement for:
 
 > **Polynomial Maximization Method with Fractional Polynomial Basis: A Frequentist Bridge to Bayesian Fractional Polynomials**  
-> *Statistical Modelling* (submitted 2026-05-14)
+> Computational Statistics & Data Analysis submission package.
 
 ---
 
@@ -67,13 +67,29 @@ Reads the stored Monte Carlo summary and writes `tab_mc_*.{csv,tex}` to `results
 
 ---
 
+## Scope of reproducibility
+
+This repository is a **stored-results reproduction supplement**. It
+regenerates the manuscript tables and figures from archived Monte Carlo
+summaries and GBSG analysis outputs. It also provides the Lean source and
+stored build audit used for theorem cross-referencing.
+
+It is not a full end-to-end rerun bundle for the complete Monte Carlo
+study. Full simulation reruns require the development PMM-FP extension of
+`EstemPMM`, which is not bundled here.
+
+The Lean layer formalises definitions, signed-parity basis construction,
+algebraic identities and conditional theorem structure. It should not be
+read as a complete machine proof of all external statistical regularity
+theory, such as the full M-estimator CLT.
+
 ## Re-running Monte Carlo (optional)
 
 Full Monte Carlo re-runs require the PMM-FP extension of `EstemPMM`.
-The base package (v0.3.2) is on CRAN, but `pmm_fp()` is not yet
-included in the CRAN release — contact the corresponding author for
-the development version. The stored `data/mc_matched_summary.csv`
-replicates all paper tables without re-running.
+The EstemPMM base package is available on CRAN, but `pmm_fp()` is not
+included in the CRAN release at the time of this supplement. The stored
+`data/mc_matched_summary.csv` replicates all paper tables without
+re-running the full Monte Carlo grid.
 
 ---
 
@@ -95,8 +111,8 @@ The stored outputs in `data/gbsg_20260512/` (predictions, residual summaries, bo
 | Item | Reason |
 |------|--------|
 | Hubin et al. fish-nutrition data | No public repository; manuscript makes no replication claim |
-| PATP arXiv identifier | Preprint under processing at submission time |
-| `pmm_fp()` extension | Not in CRAN release; contact corresponding author |
+| Full PMM-FP Monte Carlo rerun scripts | Require the development `EstemPMM::pmm_fp()` extension |
+| `pmm_fp()` extension | Not in the CRAN release at the time of this supplement |
 
 ---
 

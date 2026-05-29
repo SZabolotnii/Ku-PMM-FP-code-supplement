@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Generate submission-grade figures for the compact Statistical Modelling draft.
+# Generate submission-grade figures for the compact PMM-FP manuscript.
 
 args <- commandArgs(trailingOnly = TRUE)
 out_dir <- if (length(args) >= 1L) args[1] else "results/figures"
