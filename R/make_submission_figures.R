@@ -12,6 +12,8 @@ read_required <- function(path) {
     read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
 }
 
+gbsg_dir <- if (dir.exists("data/gbsg_20260522")) "data/gbsg_20260522" else "data/gbsg_20260512"
+
 num <- function(x) suppressWarnings(as.numeric(x))
 method_label <- function(x) {
     map <- c(
@@ -24,7 +26,7 @@ method_label <- function(x) {
 }
 
 mc <- read_required("results/tables/tab_mc_are_matched.csv")
-pred <- read_required("data/gbsg_20260512/predictions.csv")
+pred <- read_required(file.path(gbsg_dir, "predictions.csv"))
 boot <- read_required("results/tables/bootstrap_betas.csv")
 modelsel <- read_required("results/tables/model_selection_freq.csv")
 
@@ -157,7 +159,7 @@ qqnorm(
 qqline(res_std, col = "#E15759", lwd = 2.5)
 # moments come from results/.../eda_residual_summary.csv (n = 686)
 res_summary <- tryCatch(
-    read_required("data/gbsg_20260512/eda_residual_summary.csv"),
+    read_required(file.path(gbsg_dir, "eda_residual_summary.csv")),
     error = function(e) NULL
 )
 if (!is.null(res_summary)) {

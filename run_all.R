@@ -1,20 +1,13 @@
 #!/usr/bin/env Rscript
-# PMM-FP reproducibility driver — self-contained supplement repo.
+# PMM-FP reproducibility driver for the standalone public supplement.
 #
-# Run from the repo root:
+# Run from the repository root:
 #   Rscript --vanilla run_all.R
 #
-# What this does:
-#   1. Regenerate submission figures from stored data (no EstemPMM required).
-#   2. Regenerate LaTeX tables from stored MC summary (no EstemPMM required).
-#   3. Optionally run Lean build when PMM_FP_RUN_LEAN=1.
-#
-# EstemPMM package note:
-#   Re-running the full Monte Carlo simulation requires the in-development
-#   EstemPMM R package (feature/fp branch). Stored numerical results in
-#   results/tables/ and data/ replicate all paper tables without re-running MC.
-
-`%||%` <- function(x, y) if (is.null(x)) y else x
+# The default check regenerates manuscript tables and figures from stored
+# summaries and public-data outputs. It does not rerun the complete Monte Carlo
+# grid or the PBC estimator fit, both of which require the development PMM-FP
+# estimator implementation.
 
 script_file <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
 root <- if (!is.null(script_file) && nzchar(script_file)) {
@@ -25,31 +18,54 @@ root <- if (!is.null(script_file) && nzchar(script_file)) {
 root <- normalizePath(root, mustWork = TRUE)
 setwd(root)
 
-cat("=== PMM-FP reproducibility check ===\n")
+run_cmd <- function(label, args) {
+    cat(label, "\n", sep = "")
+    out <- system2("Rscript", c("--vanilla", args), stdout = TRUE, stderr = TRUE)
+    status <- attr(out, "status")
+    if (length(out)) cat(paste0("  ", out, "\n"), sep = "")
+    ok <- is.null(status) || identical(status, 0L)
+    if (!ok) stop(sprintf("%s failed with status %s", label, status), call. = FALSE)
+}
+
+require_file <- function(path) {
+    if (!file.exists(path)) stop(sprintf("Required file not found: %s", path), call. = FALSE)
+}
+
+cat("=== PMM-FP public supplement check ===\n")
 cat("Working directory:", getwd(), "\n\n")
 
-# ── Step 1: Figures ──────────────────────────────────────────────────────────
-cat("Step 1: Regenerating submission figures...\n")
-tryCatch(
-    source("R/make_submission_figures.R"),
-    error = function(e) cat("  WARNING:", conditionMessage(e), "\n")
-)
-cat("  Wrote: results/figures/fig_mc_g2.pdf\n")
-cat("  Wrote: results/figures/fig_gbsg_application.pdf\n\n")
+dir.create("results/tables", recursive = TRUE, showWarnings = FALSE)
+dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
 
-# ── Step 2: Tables ───────────────────────────────────────────────────────────
-cat("Step 2: Regenerating LaTeX tables from stored MC summary...\n")
-tryCatch(
-    system2("Rscript", c("--vanilla", "R/build_matched_tables.R",
-                         "data/mc_matched_summary.csv",
-                         "results/tables"),
-            stdout = TRUE, stderr = TRUE),
-    error = function(e) cat("  WARNING:", conditionMessage(e), "\n")
-)
-cat("  Wrote: results/tables/tab_mc_*.{csv,tex}\n\n")
+require_file("data/mc_matched_summary.csv")
+require_file("data/mc_headtohead_v2/summary.csv")
+require_file("data/gbsg_20260522/predictions.csv")
+require_file("data/gbsg_20260522/eda_residual_summary.csv")
+require_file("results/tables/bootstrap_betas.csv")
+require_file("results/tables/model_selection_freq.csv")
+require_file("results/tables/tab_pbc.tex")
+require_file("data/pbc_fixed_model/bootstrap_bili.csv")
 
-# ── Step 3: Lean build (optional) ────────────────────────────────────────────
-cat("Step 3: Lean build (optional)...\n")
+run_cmd(
+    "Step 1: regenerating original submission figures",
+    c("R/make_submission_figures.R", "results/figures")
+)
+
+run_cmd(
+    "Step 2: regenerating matched-basis Monte Carlo tables",
+    c("R/build_matched_tables.R", "data/mc_matched_summary.csv", "results/tables")
+)
+
+run_cmd(
+    "Step 3: regenerating BiomJ head-to-head tables and efficiency figure",
+    c("R/build_headtohead.R", "data/mc_headtohead_v2/summary.csv", "results/tables")
+)
+
+cat("Step 4: checking stored PBC public-data artifacts\n")
+cat("  Found: results/tables/tab_pbc.tex\n")
+cat("  Found: data/pbc_fixed_model/bootstrap_bili.csv\n\n")
+
+cat("Step 5: Lean build audit\n")
 cat("  Stored audit: lean/audit/lake_build_log.txt\n")
 cat("  To rerun Lean locally: PMM_FP_RUN_LEAN=1 Rscript --vanilla run_all.R\n")
 if (identical(Sys.getenv("PMM_FP_RUN_LEAN"), "1")) {
@@ -67,14 +83,13 @@ if (identical(Sys.getenv("PMM_FP_RUN_LEAN"), "1")) {
     writeLines(lean_out, file.path(root, "lean/audit/lake_build_log.txt"))
     setwd(old_wd)
     lean_ok <- is.null(status) || identical(status, 0L)
-    cat(if (lean_ok) "  BUILD OK\n" else "  BUILD FAILED — see lean/audit/lake_build_log.txt\n")
+    cat(if (lean_ok) "  BUILD OK\n" else "  BUILD FAILED; see lean/audit/lake_build_log.txt\n")
     if (!lean_ok) quit(status = 1L)
 } else {
     cat("  Skipped by default to avoid downloading Mathlib during quick checks.\n")
 }
 cat("\n")
 
-# ── Session info ─────────────────────────────────────────────────────────────
 writeLines(capture.output(sessionInfo()), "session_info.txt")
 cat("Session info written to session_info.txt\n")
-cat("\n=== Done ===\n")
+cat("=== Done ===\n")

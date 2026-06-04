@@ -1,0 +1,14 @@
+\begin{table}[t]
+  \centering
+  \caption{PBC ($n=418$): coefficient of $\sqrt{\texttt{bili}}$ (serum bilirubin) at the fixed model $\log(\texttt{time})\sim\texttt{age}+\sqrt{\texttt{bili}}+\texttt{albumin}$, an illustrative continuous-outcome regression. Bootstrap $B=2000$. Residual skewness $\hat\gamma_3=-1.23$, $\hat\gamma_4=2.98$ give a predicted $\hat g_2=0.70$; the bootstrap variance ratio is $0.68$ and the PMM-FP 95\% CI is 16\% narrower than OLS-FP.}
+  \label{tab:pbc-fixed}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Method & $\hat\beta_{\text{bili}}$ & SE$_{\text{boot}}$ & 95\,\% CI (boot.) \\
+    \midrule
+    \OLSFP{} & $-0.3644$ & $0.0470$ & $[-0.4642,\,-0.2811]$ \\
+    \PMMFP{}$_{\text{pos}}$ & $-0.2835$ & $0.0387$ & $[-0.3696,\,-0.2162]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

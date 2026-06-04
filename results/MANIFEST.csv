@@ -1,0 +1,8 @@
+"artifact","path"
+"session_info","session_info.txt"
+"lean_build_log","lean/audit/lake_build_log.txt"
+"matched_mc_tables","results/tables/tab_mc_*.csv; results/tables/tab_mc_*.tex"
+"headtohead_tables","results/tables/tab_headtohead.csv; results/tables/tab_headtohead.tex; results/tables/tab_when_to_use.tex"
+"pbc_table","results/tables/tab_pbc.tex"
+"submission_figures","results/figures"
+"gbsg_legacy_figure","results/figures/realdata_gbsg_fit.pdf"
