@@ -1,5 +1,6 @@
 # written by the scripts when they run
 *.log
+results/r1/a1/reps.csv.gz
 .Rhistory
 .RData
 .DS_Store
