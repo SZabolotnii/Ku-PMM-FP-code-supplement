@@ -1,0 +1,26 @@
+     data   scale    n n_selected n_nonlinear skewness    g2 koenker_p
+  bodyfat natural  252          4           1   0.0892 0.994  8.26e-01
+  bodyfat    sqrt  252          3           1  -0.3240 0.956  2.43e-07
+  bodyfat     log  251          5           3  -1.1913 0.787  6.80e-08
+   boston natural  490          8           4  -0.1236 0.997  1.21e-11
+   boston    sqrt  490          8           4  -0.0451 1.000  2.72e-08
+   boston     log  490          8           4  -0.1703 0.994  1.76e-12
+  abalone natural 4175          7           5   1.1956 0.741  1.61e-68
+  abalone    sqrt 4175          8           5   0.8317 0.821  3.28e-47
+  abalone     log 4175          8           5   0.4782 0.923  9.29e-27
+ prostate natural   97          2           0   3.2486 0.417  1.80e-05
+ prostate    sqrt   97          2           0   1.3319 0.731  5.17e-06
+ prostate     log   97          3           1  -0.1347 0.989  1.04e-01
+ qualifies max_abs_zdiff same_model
+     FALSE         0.577       TRUE
+     FALSE         3.411      FALSE
+     FALSE         5.844      FALSE
+     FALSE         6.053      FALSE
+     FALSE         4.150       TRUE
+     FALSE         2.867      FALSE
+     FALSE         6.050      FALSE
+     FALSE         7.344      FALSE
+     FALSE         7.596      FALSE
+     FALSE         3.364       TRUE
+     FALSE         2.488      FALSE
+     FALSE         1.759       TRUE

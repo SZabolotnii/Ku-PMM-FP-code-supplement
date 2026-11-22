@@ -1,0 +1,15 @@
+     data   scale defined theta_hat kappa_median skewness_std g2_std n_variance_terms  diag1_p ratio_median max_abs_z del_diag1_p del_ratio_median qualifies
+  bodyfat natural    TRUE      0.00        0.000       0.0892  0.994                0 1.79e-01        0.994     0.569    1.91e-01            0.992     FALSE
+  bodyfat    sqrt    TRUE      0.00        0.000      -0.3210  0.944                1 5.06e-01        0.945     0.987    4.73e-01            0.985     FALSE
+  bodyfat     log    TRUE     -3.68       -0.317      -0.5255  0.888                3 8.01e-01        0.956     1.370    8.84e-01            0.967     FALSE
+   boston natural    TRUE      2.32        0.264       0.2805  0.974                3 6.10e-01        0.996     1.595    6.83e-01            0.985     FALSE
+   boston    sqrt    TRUE      3.13        0.175      -0.0101  1.000                3 7.85e-01        0.989     1.583    8.50e-01            0.994     FALSE
+   boston     log    TRUE      0.00        0.000      -0.2788  0.980                2 4.89e-01        0.981     2.349    8.19e-01            0.992     FALSE
+  abalone natural   FALSE        NA           NA           NA     NA               NA       NA           NA        NA          NA               NA     FALSE
+  abalone    sqrt    TRUE     -2.46       -0.230       0.8172  0.800                9 1.29e-33        0.807     8.432    1.25e-32            0.808     FALSE
+  abalone     log    TRUE     -2.23       -0.178       0.5014  0.906                9 2.30e-28        0.886     7.222    6.22e-29            0.891     FALSE
+ prostate natural    TRUE      0.00        0.000       1.1619  0.591                2 7.46e-01        0.831     1.279    1.55e-01            0.993     FALSE
+ prostate    sqrt    TRUE      0.00        0.000       0.4296  0.892                2 9.56e-01        0.982     1.372    5.90e-01            0.934     FALSE
+ prostate     log    TRUE      0.00        0.000      -0.1402  0.987                2 4.62e-01        0.997     1.346    3.59e-01            0.999     FALSE
+
+Rule B'': 0 of 12 analyses qualify; go (natural or log scale): FALSE

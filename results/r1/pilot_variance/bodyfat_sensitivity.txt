@@ -1,0 +1,17 @@
+siri: smallest values: 0 0.7 3 3.7 3.7 3.9
+model: age(1); neck(-2); abdomen(-2); biceps(-2, -2); wrist(1)
+variance terms: abdomen hip knee
+most negative standardised residuals: -3.64 -3.23 -2.99 -2.62 -2.43 -2.31
+  their siri values: 0.7 3 6 20.4 27.3 10.9
+most positive: 2.84 2.04 1.7 1.69
+g2 of standardised residuals, all: 0.861 | without the 1, 2, 3, 5 most negative: 0.894 0.919 0.94 0.962
+refit with siri >= 3: n = 250 | model: weight(1); abdomen(-1) | g2_std: 0.859 | median ratio: 0.938
+bootstrap 95% interval for g2_std: 0.72 0.973
+                                   term     wls    pmm se_wls ratio
+                            (Intercept)  3.7640  3.802 0.7148 0.869
+                    I((abdomen/100)^-2) -1.7310 -1.726 0.0975 0.916
+                         I((age/100)^1)  0.3414  0.339 0.1180 0.882
+                        I((wrist/10)^1) -0.6493 -0.648 0.2128 0.870
+                       I((neck/100)^-2)  0.0743  0.065 0.0305 0.861
+                     I((biceps/100)^-2)  0.6157  0.616 0.1701 0.871
+ I((biceps/100)^-2 * log((biceps/100)))  0.3863  0.385 0.1032 0.871

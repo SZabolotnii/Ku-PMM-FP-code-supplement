@@ -1,0 +1,6 @@
+theoretical g2 = 0.667  (M = 4000, n = 500)
+slope      Var(PMM)/Var(OLS) = 0.644
+intercept  Var(PMM)/Var(OLS) = 0.680
+fit at x*=2      ratio       = 0.898
+fit at mean(z)   ratio       = 1.000
+coverage of the g2-formula 95% CI: intercept 0.944, slope 0.950, fit at x*=2 0.903

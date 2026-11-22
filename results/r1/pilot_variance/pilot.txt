@@ -1,0 +1,15 @@
+     data   scale    n n_nonlinear g2_raw g2_std n_variance_terms sd_ratio  diag1_p  diag2_p ratio_median ratio_min max_abs_z qualifies
+  bodyfat natural  252           1  0.994  0.994                0     1.00 1.79e-01 5.55e-01        0.994     0.994     0.569     FALSE
+  bodyfat    sqrt  252           1  0.956  0.944                1     7.00 5.08e-01 8.78e-01        0.945     0.945     0.990     FALSE
+  bodyfat     log  251           3  0.787  0.861                3    11.40 3.35e-01 4.28e-01        0.871     0.861     0.815      TRUE
+   boston natural  490           4  0.997  0.956                3     4.50 5.97e-02 2.94e-02        0.956     0.956     2.328     FALSE
+   boston    sqrt  490           4  1.000  0.998                1     2.42 4.68e-02 1.01e-03        0.998     0.998     2.735     FALSE
+   boston     log  490           4  0.994  0.980                2     4.72 4.89e-01 1.23e-01        0.981     0.980     2.349     FALSE
+  abalone natural 4175           5  0.741  0.667                7   143.03 2.05e-35 8.96e-72        0.705     0.675     9.703     FALSE
+  abalone    sqrt 4175           5  0.821  0.774                7    47.06 7.96e-34 2.08e-81        0.806     0.776    10.598     FALSE
+  abalone     log 4175           5  0.923  0.889                5    12.71 8.75e-25 7.70e-70        0.896     0.889     8.418     FALSE
+ prostate natural   97           0  0.417  0.590                2   109.07 7.58e-01 8.14e-01        0.826     0.728     1.311     FALSE
+ prostate    sqrt   97           0  0.731  0.892                2     9.43 9.56e-01 1.65e-01        0.982     0.968     1.372     FALSE
+ prostate     log   97           1  0.989  0.987                2     3.54 4.62e-01 8.26e-01        0.997     0.987     1.346     FALSE
+
+Rule B': 1 of 12 analyses qualify; go (natural or log scale): TRUE

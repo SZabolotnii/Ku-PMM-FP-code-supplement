@@ -1,123 +1,47 @@
-# PMM-FP Reproducibility Supplement
+# PMM-FP code supplement
 
-Reproducibility supplement for:
+Programs, data and stored simulation output for
 
-> **Efficient frequentist fractional polynomials for skewed dose-response and
-> survival data: a variance-reducing alternative to OLS-FP**
+> S. Zabolotnii, "Moment-based efficient estimation and model building for fractional
+> polynomial regression with skewed errors", Biometrical Journal, manuscript 2393115
+> (first revision). Preprint: arXiv:2605.16846.
 
-This repository supports the Biometrical Journal manuscript package and the
-corresponding arXiv v3 source package. It is a public, stored-results
-reproduction bundle: it regenerates manuscript tables and figures from archived
-Monte Carlo summaries and public-data analysis outputs without requiring the
-development PMM-FP extension of `EstemPMM`.
+The files are those of the Supplementary Information archive of the revision, without the
+LaTeX sources of the manuscript. Every table, the figure and every number quoted in the
+paper and in its supplement is written by the scripts here; nothing is typed by hand.
 
-## What this repository contains
+## Reproduce
 
-| Directory | Contents |
-|-----------|----------|
-| `lean/` | Lean 4 source, `lakefile.lean`, `lean-toolchain`, stored build audit log |
-| `R/` | R scripts for table and figure generation from stored results |
-| `data/` | Stored Monte Carlo summaries plus GBSG and PBC public-data outputs |
-| `results/tables/` | Pre-generated CSV and LaTeX tables used by the manuscript |
-| `results/figures/` | Pre-generated PDF figures used by the manuscript |
-| `session_info.txt` | R session information at submission-package check time |
+From the top directory, with R 4.5 and the packages `mfp`, `MASS`, `nlme` and `survival`:
 
-## Quick Reproducibility Check
-
-From the repository root:
-
-```bash
-Rscript --vanilla run_all.R
+```sh
+sh revision/biomj_r1/make_outputs_r1.sh                        # from the stored replicates
+PMMFP_CORES=8 sh revision/biomj_r1/make_outputs_r1.sh          # the same on 8 cores
+sh revision/biomj_r1/run_all_r1.sh 8                           # everything from scratch
 ```
 
-The check regenerates:
+The first command takes about twenty minutes on one core. The replicates of Study 1
+(43 MB) are not stored; the script recomputes them first from their seeds, and they are
+identical to the ones the paper used. It then writes the generated tables and macros into
+`paper/biomj/` and Figure 1 into `paper/figs/`. Running from scratch takes about five and
+a half hours on 8 cores.
 
-- matched-basis Monte Carlo tables from `data/mc_matched_summary.csv`;
-- BiomJ head-to-head tables from `data/mc_headtohead_v2/summary.csv`;
-- `fig_mc_g2.pdf`, `fig_gbsg_application.pdf`, and `fig_efficiency_vs_n.pdf`;
-- `session_info.txt`.
+Contents, software versions, run times and the map from each table of the paper to its
+script are in [`revision/biomj_r1/README.md`](revision/biomj_r1/README.md). That README
+also gives the commands that build the manuscript; they need the LaTeX sources, which are
+not in this repository.
 
-The PBC table is included as a stored public-data output in
-`results/tables/tab_pbc.tex`, with bootstrap data in
-`data/pbc_fixed_model/bootstrap_bili.csv`. Re-running the PBC estimator fit is
-not part of the default quick check because it requires the development
-PMM-FP estimator implementation.
+## Versions
 
-## Lean Formal Verification
+| Tag | Content |
+|---|---|
+| `r1` | This content: the first revision (2026) |
+| `r0` | The supplement of the first submission and of arXiv:2605.16846v3 (Lean 4 files, stored summaries, the censored examples) |
 
-The `lean/` directory contains all Lean 4 source files. To verify:
+## Licence
 
-```bash
-cd lean
-lake build
-```
-
-Requirements: Lean 4 v4.26.0 and Mathlib v4.26.0, both specified in
-`lean/lean-toolchain` and `lean/lakefile.lean`. The first build downloads the
-Mathlib cache; later builds reuse it.
-
-Stored audit evidence is in `lean/audit/lake_build_log.txt`. The theorem map in
-`lean/audit/theorem_map.md` links manuscript claims to Lean files.
-
-## Direct Script Entrypoints
-
-Regenerate the two original submission figures:
-
-```bash
-Rscript --vanilla R/make_submission_figures.R results/figures
-```
-
-Regenerate matched-basis Monte Carlo tables:
-
-```bash
-Rscript --vanilla R/build_matched_tables.R data/mc_matched_summary.csv results/tables
-```
-
-Regenerate BiomJ head-to-head tables and the efficiency-vs-n figure:
-
-```bash
-Rscript --vanilla R/build_headtohead.R data/mc_headtohead_v2/summary.csv results/tables
-```
-
-Optionally rerun Lean during the full check:
-
-```bash
-PMM_FP_RUN_LEAN=1 Rscript --vanilla run_all.R
-```
-
-## Scope of Reproducibility
-
-This repository is intentionally not a full end-to-end rerun bundle for the
-complete Monte Carlo study. Full simulation reruns require the development
-PMM-FP extension of `EstemPMM`, which is not bundled here. The stored summaries
-replicate the manuscript tables and figures without rerunning the full grid.
-
-The Lean layer formalises the signed-parity basis construction, algebraic
-identities, variance-reduction coefficient, and conditional theorem structure.
-It should not be read as a complete machine proof of all external statistical
-regularity theory, such as the full M-estimator CLT.
-
-## Public Data
-
-- `mfp::GBSG`: public R package dataset used in the GBSG real-data section.
-- `survival::pbc`: public R package dataset used as the second real-data check.
-- Synthetic Monte Carlo summaries: generated from project scripts and archived
-  here for reproducible table and figure generation.
-
-## Not Included
-
-| Item | Reason |
-|------|--------|
-| Hubin et al. fish-nutrition data | No public repository; manuscript makes no direct replication claim |
-| Full PMM-FP Monte Carlo rerun scripts | Require the development PMM-FP estimator implementation |
-| `pmm_fp()` extension | Not in the public CRAN release at the time of this supplement |
-
-## Software Versions
-
-- R 4.5.2 on macOS arm64 at package-preparation time
-- Lean 4 v4.26.0, Mathlib v4.26.0
-- R packages used in quick checks include base R graphics and, when available,
-  `ggplot2` for `fig_efficiency_vs_n.pdf`
-
-See `session_info.txt` for the full R session recorded by the latest quick
-check.
+The code is under the MIT licence (`LICENSE`). The data keep the terms of their sources,
+listed in `data/r1/SOURCE.md`: the Abalone data are under CC BY 4.0 (UCI Machine Learning
+Repository, DOI 10.24432/C55C7W); the prostate-specific antigen data are a copy of the
+file distributed with Hastie, Tibshirani and Friedman, *The Elements of Statistical
+Learning*.

@@ -1,0 +1,9 @@
+dropped replicates by stage and p:
+          p
+stage      10 20 50
+  MFP on y 35 20 24
+
+by error law:
+          law
+stage      beta25 exp gamma3 laplace lnorm05 normal
+  MFP on y     11  17     14      13      13     11

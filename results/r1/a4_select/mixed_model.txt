@@ -1,0 +1,67 @@
+Linear mixed models: measure ~ method, random intercepts for setting and for
+data set within setting; reference method: PMM-MFP (log y). Coefficients are differences
+from the reference (other method minus reference).
+
+== f1 ==
+                                   Value Std.Error    DF   t-value p-value
+(Intercept)                      0.90583   0.04762 35931  19.02258       0
+methodGLM-MFP (Gamma, log link) -0.08151   0.00168 35931 -48.54780       0
+methodGLM-MFP (scaled deviance)  0.01759   0.00168 35931  10.47397       0
+methodMFP (log y)               -0.02994   0.00168 35931 -17.83876       0
+methodMFP+PMM (log y)           -0.02994   0.00168 35931 -17.83876       0
+
+== f1_fn ==
+                                   Value Std.Error    DF   t-value p-value
+(Intercept)                      0.54275   0.05564 35931   9.75535 0.00000
+methodGLM-MFP (Gamma, log link) -0.11300   0.00175 35931 -64.57363 0.00000
+methodGLM-MFP (scaled deviance)  0.00499   0.00175 35931   2.85243 0.00434
+methodMFP (log y)               -0.02348   0.00175 35931 -13.42384 0.00000
+methodMFP+PMM (log y)           -0.02348   0.00175 35931 -13.42384 0.00000
+
+== tpr ==
+                                   Value Std.Error    DF   t-value p-value
+(Intercept)                      0.88791   0.06226 35931  14.26062       0
+methodGLM-MFP (Gamma, log link) -0.12897   0.00205 35931 -62.95580       0
+methodGLM-MFP (scaled deviance)  0.02507   0.00205 35931  12.23674       0
+methodMFP (log y)               -0.03830   0.00205 35931 -18.70425       0
+methodMFP+PMM (log y)           -0.03830   0.00205 35931 -18.70425       0
+
+== fdr ==
+                                   Value Std.Error    DF   t-value p-value
+(Intercept)                      0.03822   0.00716 35931   5.33871 0.00000
+methodGLM-MFP (Gamma, log link) -0.01888   0.00097 35931 -19.47588 0.00000
+methodGLM-MFP (scaled deviance)  0.00587   0.00097 35931   6.06002 0.00000
+methodMFP (log y)                0.00298   0.00097 35931   3.07886 0.00208
+methodMFP+PMM (log y)            0.00298   0.00097 35931   3.07886 0.00208
+
+== tpr_fn ==
+                                   Value Std.Error    DF   t-value p-value
+(Intercept)                      0.53614   0.06286 35931   8.52893       0
+methodGLM-MFP (Gamma, log link) -0.13855   0.00181 35931 -76.37532       0
+methodGLM-MFP (scaled deviance)  0.00920   0.00181 35931   5.07232       0
+methodMFP (log y)               -0.02787   0.00181 35931 -15.36999       0
+methodMFP+PMM (log y)           -0.02787   0.00181 35931 -15.36999       0
+
+== fdr_fn ==
+                                  Value Std.Error    DF  t-value p-value
+(Intercept)                     0.42691   0.03719 35931 11.47885 0.00000
+methodGLM-MFP (Gamma, log link) 0.05257   0.00224 35931 23.44097 0.00000
+methodGLM-MFP (scaled deviance) 0.01096   0.00224 35931  4.88504 0.00000
+methodMFP (log y)               0.00569   0.00224 35931  2.54038 0.01108
+methodMFP+PMM (log y)           0.00569   0.00224 35931  2.54038 0.01108
+
+== all_exact ==
+                                   Value Std.Error    DF   t-value p-value
+(Intercept)                      0.05424   0.02013 35931   2.69471 0.00705
+methodGLM-MFP (Gamma, log link) -0.04343   0.00201 35931 -21.60213 0.00000
+methodGLM-MFP (scaled deviance) -0.00432   0.00201 35931  -2.14847 0.03168
+methodMFP (log y)               -0.00323   0.00201 35931  -1.60489 0.10853
+methodMFP+PMM (log y)           -0.00323   0.00201 35931  -1.60489 0.10853
+
+== log_mse ==
+                                   Value Std.Error    DF  t-value p-value
+(Intercept)                     -3.76632   0.38716 35931 -9.72800       0
+methodGLM-MFP (Gamma, log link)  0.73154   0.00743 35931 98.49865       0
+methodGLM-MFP (scaled deviance) -0.03478   0.00743 35931 -4.68186       0
+methodMFP (log y)                0.16365   0.00742 35931 22.04458       0
+methodMFP+PMM (log y)            0.11291   0.00742 35931 15.20977       0

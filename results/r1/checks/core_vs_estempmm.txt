@@ -1,0 +1,4 @@
+both solvers converged: 198 of 200; neither: 2; only one: 0
+max |core - lm_pmm2| in standard-error units where both converged: 1.84e-09
+max |one-step - lm(pseudo-response)|: 2.83e-15
+PASS

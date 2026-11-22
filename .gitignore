@@ -1,10 +1,5 @@
-# Lean build artifacts
-lean/.lake/
-lean/lake-manifest.json
-
-# R artifacts
-*.Rhistory
-.Rdata
-
-# macOS
+# written by the scripts when they run
+*.log
+.Rhistory
+.RData
 .DS_Store
