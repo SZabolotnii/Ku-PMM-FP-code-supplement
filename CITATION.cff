@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these programs or results, please cite them and the paper."
+title: "Programs, data and stored simulation output: Moment-based efficient estimation and model building for fractional polynomial regression with skewed errors"
+type: software
+authors:
+  - family-names: Zabolotnii
+    given-names: Serhii
+    orcid: "https://orcid.org/0000-0003-0242-2234"
+    affiliation: "Cherkasy State Business College, Cherkasy, Ukraine"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/SZabolotnii/Ku-PMM-FP-code-supplement"
+keywords:
+  - fractional polynomials
+  - multivariable model building
+  - polynomial maximization method
+  - skewed errors
+  - Monte Carlo

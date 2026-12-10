@@ -1,0 +1,37 @@
+{
+  "title": "Programs, data and stored simulation output: Moment-based efficient estimation and model building for fractional polynomial regression with skewed errors",
+  "upload_type": "software",
+  "description": "<p>R programs, data files and stored simulation output behind the article <em>Moment-based efficient estimation and model building for fractional polynomial regression with skewed errors</em> (S. Zabolotnii) and its supplement. One script, <code>revision/biomj_r1/make_outputs_r1.sh</code>, rebuilds every table, the figure and every number quoted in the text from the stored replicates. Every replicate has its own seed, and <code>R/r1/spot_check.R</code> recomputes stored replicates from their seeds.</p><p>The programs are under the MIT licence. The data files keep the terms of their sources, listed in <code>data/r1/SOURCE.md</code>: the Abalone data are from the UCI Machine Learning Repository (CC BY 4.0); the prostate-specific antigen data are a copy of the file distributed with <em>The Elements of Statistical Learning</em>, whose source page states no licence.</p>",
+  "creators": [
+    {
+      "name": "Zabolotnii, Serhii",
+      "affiliation": "Cherkasy State Business College",
+      "orcid": "0000-0003-0242-2234"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "fractional polynomials",
+    "multivariable model building",
+    "polynomial maximization method",
+    "skewed errors",
+    "variance reduction",
+    "Monte Carlo"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2605.16846",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.24432/C55C7W",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
+}
