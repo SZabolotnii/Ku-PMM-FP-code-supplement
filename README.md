@@ -12,12 +12,14 @@ paper and in its supplement is written by the scripts here; nothing is typed by 
 
 ## Reproduce
 
-From the top directory, with R 4.5 and the packages `mfp`, `MASS`, `nlme` and `survival`:
+From the top directory, with R 4.5 or 4.6 and the packages `mfp`, `MASS`, `nlme` and `survival`:
 
 ```sh
 sh revision/biomj_r1/make_outputs_r1.sh                        # from the stored replicates
 PMMFP_CORES=8 sh revision/biomj_r1/make_outputs_r1.sh          # the same on 8 cores
 sh revision/biomj_r1/run_all_r1.sh 8                           # everything from scratch
+PMMFP_CORES=8 Rscript --vanilla R/r1/spot_check.R              # spot check of stored replicates
+sh revision/biomj_r1/run_seed_check.sh 8                       # the studies with other seeds
 ```
 
 The first command takes about twenty minutes on one core. The replicates of Study 1
@@ -26,6 +28,7 @@ identical to the ones the paper used. It then writes the generated tables and ma
 `paper/biomj/` and Figure 1 into `paper/figs/`. Running from scratch takes about five and
 a half hours on 8 cores.
 
+The tables of the paper are also in `results/r1/tables/` as CSV files under their numbers.
 Contents, software versions, run times and the map from each table of the paper to its
 script are in [`revision/biomj_r1/README.md`](revision/biomj_r1/README.md). That README
 also gives the commands that build the manuscript; they need the LaTeX sources, which are
@@ -44,4 +47,4 @@ The code is under the MIT licence (`LICENSE`). The data keep the terms of their 
 listed in `data/r1/SOURCE.md`: the Abalone data are under CC BY 4.0 (UCI Machine Learning
 Repository, DOI 10.24432/C55C7W); the prostate-specific antigen data are a copy of the
 file distributed with Hastie, Tibshirani and Friedman, *The Elements of Statistical
-Learning*.
+Learning*, whose source page states no licence.

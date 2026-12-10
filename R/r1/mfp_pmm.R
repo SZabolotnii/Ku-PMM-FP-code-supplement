@@ -16,12 +16,21 @@
 
 #' Formula with an fp() term (4 df, i.e. up to FP2) for every continuous
 #' covariate and a linear term for every binary one.
+#'
+#' @param response name of the response.
+#' @param cont,bin names of the continuous and of the binary covariates.
+#' @param df degrees of freedom of an fp() term.
+#' @return formula.
 mfp_formula <- function(response, cont, bin = character(0), df = 4) {
   rhs <- c(sprintf("fp(%s, df = %d)", cont, df), bin)
   stats::as.formula(paste(response, "~", paste(rhs, collapse = " + ")))
 }
 
 #' Selected powers as a named list: numeric(0) = covariate excluded.
+#'
+#' @param fit result of mfp::mfp().
+#' @param vars names of all candidate covariates.
+#' @return named list of numeric vectors.
 .mfp_powers <- function(fit, vars) {
   pw <- fit$powers
   out <- stats::setNames(vector("list", length(vars)), vars)
@@ -31,6 +40,11 @@ mfp_formula <- function(response, cont, bin = character(0), df = 4) {
   out
 }
 
+#' Design matrix of the model selected by mfp.
+#'
+#' @param fit result of mfp::mfp().
+#' @param n expected number of rows.
+#' @return matrix; the first column is the intercept.
 .mfp_design <- function(fit, n) {
   X <- stats::model.matrix(fit$fit)
   if (is.null(X) || nrow(X) != n) stop("mfp returned no usable design matrix")
@@ -38,12 +52,24 @@ mfp_formula <- function(response, cont, bin = character(0), df = 4) {
   X
 }
 
+#' Standard MFP for a Gaussian response.
+#'
+#' @param formula formula of mfp_formula().
+#' @param data data frame.
+#' @param select,alpha nominal levels of MFP for covariates and for functions.
+#' @return object of class mfp.
 .run_mfp <- function(formula, data, select, alpha) {
   mfp::mfp(formula, data = data, family = stats::gaussian(),
            select = select, alpha = alpha, verbose = FALSE)
 }
 
 #' Standard MFP with least-squares coefficients.
+#'
+#' @param formula formula of mfp_formula().
+#' @param data data frame.
+#' @param vars names of all candidate covariates.
+#' @param select,alpha nominal levels of MFP for covariates and for functions.
+#' @return list: powers, X (design of the selected model), fit (the mfp object).
 mfp_ls <- function(formula, data, vars, select = 0.05, alpha = 0.05) {
   fit <- .run_mfp(formula, data, select, alpha)
   X <- .mfp_design(fit, nrow(data))
@@ -52,6 +78,10 @@ mfp_ls <- function(formula, data, vars, select = 0.05, alpha = 0.05) {
 
 #' PMM2 on a given design; falls back to the one-step estimator when the
 #' quadratic estimating equation has no root within reach of the Newton search.
+#'
+#' @param X design matrix; the first column is the intercept.
+#' @param y response.
+#' @return list: coef, fitted, vcov, mom (moments), converged, fallback (one-step used).
 pmm2_on_design <- function(X, y) {
   if (ncol(X) == 1L) {                       # intercept only: nothing to gain
     b <- mean(y); e <- y - b
@@ -67,6 +97,10 @@ pmm2_on_design <- function(X, y) {
 }
 
 #' MFP selection on y, PMM2 coefficients on the selected model.
+#'
+#' @param ls result of mfp_ls().
+#' @return list: coef, fitted, vcov, mom (moments), converged, fallback (one-step used),
+#'   powers, X.
 mfp_refit <- function(ls) {
   y <- ls$fit$y
   c(pmm2_on_design(ls$X, y), list(powers = ls$powers, X = ls$X))
@@ -80,6 +114,15 @@ mfp_refit <- function(ls) {
 #' If the backfitting of mfp does not converge in a round, the model of the
 #' previous round is kept (in the first round: the standard MFP model) and the
 #' fit is flagged in `mfp_stopped`.
+#'
+#' @param formula formula of mfp_formula().
+#' @param data data frame.
+#' @param vars names of all candidate covariates.
+#' @param select,alpha nominal levels of MFP for covariates and for functions.
+#' @param max_outer largest number of rounds.
+#' @param start result of mfp_ls() on the same data, if already available.
+#' @return list: coef, fitted, vcov, mom (moments), converged, fallback (one-step used),
+#'   powers, X, rounds, stable, mfp_stopped.
 pmm_mfp <- function(formula, data, vars, select = 0.05, alpha = 0.05,
                     max_outer = 4L, start = NULL) {
   resp <- all.vars(formula)[1]

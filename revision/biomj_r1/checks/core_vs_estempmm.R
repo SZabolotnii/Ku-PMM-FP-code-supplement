@@ -29,7 +29,8 @@ for (r in 1:200) {
   yt <- pmm2_pseudo(y, resid(o))
   worst_step <- max(worst_step, max(abs(one$coef - coef(lm(yt ~ z1 + z2, d)))))
 }
-cat(sprintf("both solvers converged: %d of 200; neither: %d; only one: %d\n", n_both, n_none, n_split))
+cat(sprintf("both solvers converged: %d of 200; neither: %d; only one: %d\n",
+            n_both, n_none, n_split))
 cat(sprintf("max |core - lm_pmm2| in standard-error units where both converged: %.2e\n", worst))
 cat(sprintf("max |one-step - lm(pseudo-response)|: %.2e\n", worst_step))
 cat(if (worst < 1e-6 && worst_step < 1e-8 && n_split == 0) "PASS\n" else "FAIL\n")

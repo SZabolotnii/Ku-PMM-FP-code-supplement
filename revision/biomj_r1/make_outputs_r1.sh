@@ -44,7 +44,8 @@ run $R revision/biomj_r1/checks/pilot2_abalone_undefined.R  >>"$LOG"
 
 step "checks"
 run $R revision/biomj_r1/checks/intercept_check.R             > "$CHK/intercept_check.txt"
-run $R revision/biomj_r1/checks/submitted_examples_variance.R > "$CHK/submitted_examples_variance.txt"
+run $R revision/biomj_r1/checks/submitted_examples_variance.R \
+   > "$CHK/submitted_examples_variance.txt"
 run $R revision/biomj_r1/checks/t2_variance_check.R           > "$CHK/t2_variance_check.txt"
 run $R revision/biomj_r1/checks/t2prime_variance_check.R      > "$CHK/t2prime_variance_check.txt"
 run $R revision/biomj_r1/checks/a3_failed_replicates.R        > "$CHK/a3_failed_replicates.txt"
@@ -59,6 +60,7 @@ fi
 step "tables, numbers in the text, Figure 1"
 run $R R/r1/make_paper_tables.R >>"$LOG"
 run $R R/r1/fig_diagnostics.R   >>"$LOG"
-$R -e 'sessionInfo()' > results/r1/session_info.txt 2>>"$LOG"
+run $R R/r1/export_tables.R     >>"$LOG"
+run $R R/r1/session_record.R    > results/r1/session_info.txt
 
 if [ "$fail" -eq 0 ]; then step "done"; else step "done, with failures (see $LOG)"; exit 1; fi

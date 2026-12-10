@@ -1,0 +1,7 @@
+seed0: 70261107
+reps: 5000
+cells: 9
+elapsed_sec: 14
+cores: 7
+R version 4.5.3 (2026-03-11)
+mfp: 1.5.5.1

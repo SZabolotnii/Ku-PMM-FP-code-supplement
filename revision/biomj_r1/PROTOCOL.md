@@ -182,7 +182,8 @@ reported as such.
    `mfp` does not converge in a round, the model of the previous round is kept
    and the fit is flagged (`mfp_stopped`). A replicate is dropped for all
    methods only when the standard MFP fit itself stops. A3 and A4 "select"
-   were rerun with the same seeds (`revision/biomj_r1/rerun_selection_r1.sh`);
+   were rerun with the same seeds (the corresponding steps of
+   `revision/biomj_r1/run_all_r1.sh`);
    the results reported in the paper are those of the rerun. In the rerun 79
    of the 30 600 replicates of A3 are dropped (35, 20 and 24 for p = 10, 20
    and 50), all of them because the standard MFP fit stopped, and 8 of the

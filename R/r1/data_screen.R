@@ -18,6 +18,11 @@ args <- commandArgs(trailingOnly = TRUE)
 out <- if (length(args) >= 1) args[1] else "results/r1/data_screen"
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 
+#' Koenker's studentised Breusch-Pagan test.
+#'
+#' @param X design matrix.
+#' @param e least-squares residuals.
+#' @return named vector: stat, df, p.
 koenker <- function(X, e) {
   u <- e^2; fit <- .ols(X, u)
   r2 <- 1 - sum(fit$resid^2) / sum((u - mean(u))^2)

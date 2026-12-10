@@ -28,6 +28,12 @@ reps <- if (length(args) >= 1) as.integer(args[1]) else 4000L
 set.seed(20261121)
 beta <- c(2, 0.5, 0.5)
 
+#' One replicate.
+#'
+#' @param n sample size.
+#' @param theta exponent of the mean in the variance.
+#' @param sgn sign of the skewness.
+#' @return numeric vector, see the loop below for its elements.
 one <- function(n, theta, sgn) {
   x1 <- runif(n, 0.5, 3); x2 <- runif(n, 0.5, 3)
   X <- cbind("(Intercept)" = 1, x1 = x1, logx2 = log(x2))

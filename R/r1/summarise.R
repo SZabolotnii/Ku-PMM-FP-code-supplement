@@ -12,6 +12,10 @@ source("R/r1/sim_common.R")
 args <- commandArgs(trailingOnly = TRUE)
 study <- args[1]
 dirs <- if (length(args) >= 2) args[-1] else file.path("results/r1", study)
+#' Stored replicates of a study without the failed ones.
+#'
+#' @param dir directory with reps.csv.gz.
+#' @return data frame.
 read_reps <- function(dir) {
   d <- utils::read.csv(gzfile(file.path(dir, "reps.csv.gz")), stringsAsFactors = FALSE)
   if ("error" %in% names(d)) {
@@ -24,8 +28,6 @@ read_reps <- function(dir) {
   }
   d
 }
-prop_se <- function(x) { x <- x[is.finite(x)]; c(est = mean(x), se = sqrt(mean(x) * (1 - mean(x)) / length(x))) }
-fmt <- function(v) sprintf("%.3f (%.3f)", v[["est"]], v[["se"]])
 set.seed(20261119)                                   # bootstrap of variance ratios
 
 if (study == "a1") {
@@ -57,18 +59,32 @@ if (study == "a1") {
   print(format(show, digits = 3), row.names = FALSE)
 }
 
+#' Means and Monte Carlo standard errors of the selection metrics.
+#'
+#' @param d replicates.
+#' @param by names of the columns that define a group.
+#' @return data frame, one row per group.
 sel_summary <- function(d, by) {
   meas <- c("tpr", "fdr", "f1", "tpr_fn", "fdr_fn", "f1_fn", "all_exact", "mse", "n_sel")
   key <- interaction(d[by], drop = TRUE, lex.order = TRUE)
   rows <- lapply(split(d, key), function(s) {
     r <- s[1, by, drop = FALSE]; r$reps <- nrow(s)
-    for (m in meas) { v <- mc_mean(s[[m]]); r[[m]] <- v[["est"]]; r[[paste0(m, "_se")]] <- v[["se"]] }
+    for (m in meas) {
+      v <- mc_mean(s[[m]])
+      r[[m]] <- v[["est"]]; r[[paste0(m, "_se")]] <- v[["se"]]
+    }
     for (m in intersect(c("rounds", "stable", "fallback", "mfp_stopped", "time"), names(s)))
       r[[m]] <- mean(s[[m]], na.rm = TRUE)
     r
   })
   do.call(rbind, rows)
 }
+#' Mixed-model comparison of the methods, written to a file.
+#'
+#' @param d replicates.
+#' @param ref reference method.
+#' @param file output file.
+#' @return nothing of use.
 mixed_models <- function(d, ref, file) {
   if (!requireNamespace("nlme", quietly = TRUE)) return(invisible(NULL))
   d$method <- stats::relevel(factor(d$method), ref = ref)
@@ -80,7 +96,8 @@ mixed_models <- function(d, ref, file) {
       "data set within setting; reference method: ", ref, ". Coefficients are differences\n",
       "from the reference (other method minus reference).\n", sep = "")
   for (m in c("f1", "f1_fn", "tpr", "fdr", "tpr_fn", "fdr_fn", "all_exact", "log_mse")) {
-    fit <- tryCatch(nlme::lme(stats::as.formula(paste(m, "~ method")), random = ~ 1 | setting/dataset,
+    fit <- tryCatch(nlme::lme(stats::as.formula(paste(m, "~ method")),
+                              random = ~ 1 | setting/dataset,
                               data = d, na.action = stats::na.omit,
                               control = nlme::lmeControl(opt = "optim")),
                     error = function(e) NULL)
@@ -96,7 +113,8 @@ if (study == "a3") {
   dest <- if (length(dirs) > 1) dirname(dirs[1]) else dirs[1]
   utils::write.csv(out, file.path(dest, if (length(dirs) > 1) "a3_summary.csv" else "summary.csv"),
                    row.names = FALSE)
-  mixed_models(d, "PMM-MFP", file.path(dest, if (length(dirs) > 1) "a3_mixed_model.txt" else "mixed_model.txt"))
+  mm_file <- if (length(dirs) > 1) "a3_mixed_model.txt" else "mixed_model.txt"
+  mixed_models(d, "PMM-MFP", file.path(dest, mm_file))
   print(format(out[, c("p", "n", "law", "method", "reps", "tpr", "fdr", "f1", "tpr_fn", "fdr_fn",
                        "f1_fn", "all_exact", "mse")], digits = 3), row.names = FALSE)
 }

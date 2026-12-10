@@ -30,6 +30,13 @@ cells <- expand.grid(n = c(50L, 100L, 200L, 500L, 1000L), law = names(ERR_LAWS),
                      stringsAsFactors = FALSE)
 z975 <- qnorm(0.975)
 
+#' One replicate of Study 1.
+#'
+#' @param cell one-row data frame with the setting (a row of cells).
+#' @param r replicate number; not used, run_cells() has set the seed.
+#' @return one-row data frame: errors of the five estimands under LS (ls_), PMM2 (pmm_)
+#'   and one-step PMM2 (pmm1_), coverage indicators (cov_, covsub_), convergence,
+#'   iterations, estimated g2.
 one_rep <- function(cell, r) {
   n <- cell$n
   x <- runif(n, 0.2, 4)

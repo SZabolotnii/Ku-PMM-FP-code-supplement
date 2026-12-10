@@ -49,6 +49,11 @@ MULT <- list(
   exp     = function(n) rexp(n),
   lnorm05 = function(n) exp(rnorm(n, -0.125, 0.5)))
 
+#' Data set of Study 4.
+#'
+#' @param n sample size.
+#' @param law name of an element of MULT.
+#' @return data frame with x1 to x10, y and ly = log(y); attribute mu is eta(x).
 gen <- function(n, law) {
   d <- mv_generate(n, 10L, "normal", sigma = 0)        # y = eta(x) exactly
   eta <- attr(d, "mu")
@@ -60,8 +65,18 @@ gen <- function(n, law) {
 cells <- expand.grid(law = names(MULT), n = c(150L, 300L, 600L), stringsAsFactors = FALSE)
 
 # ---- part "fixed": the true model is known --------------------------------------
+#' Design matrix of the true model.
+#'
+#' @param d data set of gen().
+#' @return matrix with the intercept and the six true terms.
 true_design <- function(d) cbind(1, log(d$x1), 1 / d$x3, d$x5, d$x6, d$x8, d$x8^2)
 SLOPES <- c(0.42, 0.28, 0.40, 0.18, 0.90, -0.225)
+#' One replicate of Study 4, part "fixed".
+#'
+#' @param cell one-row data frame with the setting (a row of cells).
+#' @param r replicate number; not used, run_cells() has set the seed.
+#' @return one-row data frame: errors of the slopes under maximum likelihood (ml_),
+#'   LS (ls_) and PMM2 (pmm_), estimated g2, convergence.
 one_fixed <- function(cell, r) {
   d <- gen(cell$n, cell$law); X <- true_design(d)
   ml <- if (cell$law == "lnorm05") .ols(X, d$ly)$coef else
@@ -78,24 +93,41 @@ one_fixed <- function(cell, r) {
 }
 
 # ---- part "select": model building -------------------------------------------------
-# Gamma family whose deviance is divided by phi: the fit is unchanged, and mfp's
-# chi-squared tests (which take the dispersion as 1) become scaled-deviance tests.
+#' Gamma family whose deviance is divided by phi: the fit is unchanged, and mfp's
+#' chi-squared tests (which take the dispersion as 1) become scaled-deviance tests.
+#'
+#' @param phi dispersion.
+#' @return family object.
 gamma_scaled <- function(phi) {
   fam <- stats::Gamma(link = "log"); dr <- fam$dev.resids
   fam$dev.resids <- function(y, mu, wt) dr(y, mu, wt) / phi
   fam
 }
-# Pearson dispersion from a Gamma GLM that is rich in every continuous covariate.
+#' Pearson dispersion from a Gamma GLM that is rich in every continuous covariate.
+#'
+#' @param d data set of gen().
+#' @param cont,bin names of the continuous and of the binary covariates.
+#' @return estimated dispersion.
 pearson_phi <- function(d, cont, bin) {
   X <- cbind(1, do.call(cbind, lapply(cont, function(v) splines::ns(d[[v]], 3))),
              as.matrix(d[bin]))
   f <- stats::glm.fit(X, d$y, family = stats::Gamma(link = "log"))
   sum(((d$y - f$fitted.values) / f$fitted.values)^2) / f$df.residual
 }
-# name the call in which an error was raised, so that dropped replicates can be traced
+#' Name the call in which an error was raised, so that dropped replicates can be traced
+#'
+#' @param name label put before the error message.
+#' @param expr expression to evaluate.
+#' @return value of expr.
 stage <- function(name, expr) tryCatch(expr, error = function(e)
   stop(name, ": ", conditionMessage(e), call. = FALSE))
 
+#' One replicate of Study 4, part "select".
+#'
+#' @param cell one-row data frame with the setting (a row of cells).
+#' @param r replicate number; not used, run_cells() has set the seed.
+#' @return data frame with one row per method: selection metrics, error of the linear
+#'   predictor, selected model, stopped rounds, estimated dispersion.
 one_select <- function(cell, r) {
   d <- gen(cell$n, cell$law); eta <- attr(d, "mu")
   vars <- paste0("x", 1:10)

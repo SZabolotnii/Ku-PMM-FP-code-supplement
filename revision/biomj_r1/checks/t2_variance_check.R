@@ -27,6 +27,11 @@ reps <- if (length(args) >= 1) as.integer(args[1]) else 4000L
 set.seed(20261120)
 beta <- c(1, 0.5, 0.5)
 
+#' One replicate.
+#'
+#' @param n sample size.
+#' @param lambda strength of the variance function.
+#' @return vector: errors of PMM2 and WLS, their variances, coverage, g2.
 one <- function(n, lambda) {
   x1 <- runif(n, 0.5, 3); x2 <- runif(n, 0.5, 3)
   X <- cbind("(Intercept)" = 1, x1 = x1, logx2 = log(x2))

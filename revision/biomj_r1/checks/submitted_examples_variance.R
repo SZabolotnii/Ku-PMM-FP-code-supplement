@@ -5,11 +5,20 @@
 # Run from the repository root:
 #   Rscript --vanilla revision/biomj_r1/checks/submitted_examples_variance.R
 source("R/r1/pmm2_core.R")
+#' Koenker's studentised Breusch-Pagan test.
+#'
+#' @param X design matrix.
+#' @param e least-squares residuals.
+#' @return named vector: stat, df, p.
 koenker <- function(X, e) {
   u <- e^2; fit <- .ols(X, u)
   stat <- nrow(X) * (1 - sum(fit$resid^2) / sum((u - mean(u))^2))
   c(stat = stat, df = ncol(X) - 1, p = stats::pchisq(stat, ncol(X) - 1, lower.tail = FALSE))
 }
+#' Print the test and the standardised PMM2 - LS differences of one model.
+#'
+#' @param name title.
+#' @param X,y design matrix and response.
 report <- function(name, X, y) {
   f <- pmm2_fit(X, y); k <- koenker(X, f$resid_ols)
   se_ls <- sqrt(diag(f$vcov_ols))
@@ -21,7 +30,8 @@ report <- function(name, X, y) {
 }
 e <- new.env(); utils::data("GBSG", package = "mfp", envir = e); g <- e$GBSG
 report("GBSG  log(rfst) ~ tumsize + htreat + age",
-       cbind("(Intercept)" = 1, tumsize = g$tumsize, htreat = as.numeric(g$htreat) - 1, age = g$age),
+       cbind("(Intercept)" = 1, tumsize = g$tumsize, htreat = as.numeric(g$htreat) - 1,
+             age = g$age),
        log(g$rfst))
 p <- survival::pbc
 p <- p[stats::complete.cases(p[, c("time", "age", "bili", "albumin")]), ]

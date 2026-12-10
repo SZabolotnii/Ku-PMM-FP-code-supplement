@@ -16,9 +16,15 @@
 #     Var(beta^) = g2 { X~' (I - (1 - g2) P_W) X~ }^{-1},   g2 = 1 - g3^2 / (g4 + 2).
 #
 # Status: the formulas are those of the specification, checked by simulation in
-# revision/biomj_r1/checks/t2_variance_check.R; the proofs are phase 1.
+# revision/biomj_r1/checks/t2_variance_check.R.
 # =============================================================================
 
+#' Weighted least squares.
+#'
+#' @param X design matrix; the first column is the intercept.
+#' @param y response.
+#' @param s2 error variances.
+#' @return list: coef, fitted, resid.
 .wls <- function(X, y, s2) {
   w <- 1 / sqrt(s2)
   b <- .ols(X * w, y * w)$coef
@@ -29,6 +35,12 @@
 #' The scoring step is alpha + (W'W)^{-1} W'(u / mu - 1). stats::glm.fit solves
 #' the same equations but diverged on the Abalone data (a few observations with
 #' extreme covariate values), which is why the iteration is written out.
+#'
+#' @param W design matrix.
+#' @param u positive response.
+#' @param start starting values.
+#' @param maxit,tol iteration limit and tolerance of the deviance.
+#' @return list: coefficients, fitted.values, df.residual, converged.
 .gamma_log_fit <- function(W, u, start, maxit = 200L, tol = 1e-10) {
   dev <- function(a) {
     mu <- exp(as.numeric(W %*% a))
@@ -58,6 +70,12 @@
 #' Log-linear variance model for squared residuals u: Gamma GLM with log link;
 #' with select = TRUE, backward elimination at `level` (t tests with the Pearson
 #' dispersion; the intercept stays).
+#'
+#' @param u squared residuals.
+#' @param Wfull candidate variance regressors; the first column is the intercept.
+#' @param select eliminate terms backwards?
+#' @param level level of the elimination.
+#' @return list: W (selected regressors), alpha, s2 (fitted variances), terms, scale.
 variance_model <- function(u, Wfull, select = TRUE, level = 0.05) {
   u <- pmax(u, 1e-10 * mean(u))                      # the Gamma deviance needs u > 0
   # Centre and scale the regressors: the same model and the same column space,
@@ -108,6 +126,14 @@ variance_model <- function(u, Wfull, select = TRUE, level = 0.05) {
 #'     Var(beta^) = (I_bb - I_ba I_aa^{-1} I_ab)^{-1}        (statement T2'),
 #' which is T2 when theta = 0. If a fitted mean is not positive the model is not
 #' defined and the function returns list(defined = FALSE).
+#'
+#' @param X,y design matrix and response.
+#' @param Wfull candidate variance regressors; the first column is the intercept.
+#' @param select,level backward elimination of the variance regressors, and its level.
+#' @param rounds number of variance-model rounds.
+#' @param mean_term add theta * log(mean) to the variance model?
+#' @return list with the PMM2 and the weighted least-squares coefficients (coef,
+#'   coef_wls) and covariances (vcov, vcov_wls), the variance model and the moments.
 pmm2_ls_fit <- function(X, y, Wfull, select = TRUE, level = 0.05, rounds = 2L,
                         mean_term = FALSE) {
   p <- ncol(X)
@@ -156,6 +182,11 @@ pmm2_ls_fit <- function(X, y, Wfull, select = TRUE, level = 0.05, rounds = 2L,
 }
 
 #' Studentised score test of u against the regressors `extra`, given W.
+#'
+#' @param u variable to test.
+#' @param W regressors of the null model.
+#' @param extra additional regressors.
+#' @return named vector; element p is the p value.
 score_test <- function(u, W, extra) {
   u0 <- .ols(W, u)$resid
   qz <- qr(cbind(W, extra))

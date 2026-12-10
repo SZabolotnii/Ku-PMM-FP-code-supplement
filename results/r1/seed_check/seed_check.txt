@@ -1,0 +1,70 @@
+               study        quantity settings max_abs_difference max_abs_z
+             Study 1           vr_b1       30            0.03017     2.326
+             Study 1           vr_b2       30            0.02821     2.313
+             Study 1         vr_fit2       30            0.01807     2.874
+             Study 1       vr_fitbar       30            0.01220     1.963
+             Study 1       cov_ls_b2       30            0.00700     2.157
+             Study 1      cov_pmm_b2       30            0.00490     1.375
+             Study 1    cov_pmm_fit2       30            0.00570     1.854
+             Study 1 covsub_pmm_fit2       30            0.00900     2.376
+             Study 2         bias_ls       16            0.00708     1.902
+             Study 2        bias_pmm       16            0.00671     1.899
+             Study 2          cov_ls       16            0.00540     1.383
+             Study 2         cov_pmm       16            0.00620     1.565
+             Study 2  koenker_reject       13            0.01180     1.378
+             Study 3             tpr      161            0.07200     2.880
+  Study 4, selection             tpr       37            0.02070     2.614
+             Study 3             fdr      162            0.10649     3.519
+  Study 4, selection             fdr       45            0.02564     3.149
+             Study 3          tpr_fn      162            0.04700     3.046
+  Study 4, selection          tpr_fn       45            0.02673     2.112
+             Study 3          fdr_fn      162            0.05828     2.768
+  Study 4, selection          fdr_fn       45            0.04532     2.085
+             Study 3             mse      162            0.03621     3.099
+  Study 4, selection             mse       45            0.00632     2.046
+ Study 4, true model     ls_ml_logx1        6            0.05783     2.255
+ Study 4, true model    pmm_ml_logx1        9            0.03605     2.374
+ Study 4, true model        ls_ml_x8        6            0.03571     0.896
+ Study 4, true model       pmm_ml_x8        9            0.02768     1.718
+ share_beyond_1.96
+            0.0667
+            0.0667
+            0.1000
+            0.0333
+            0.0333
+            0.0000
+            0.0000
+            0.0333
+            0.0000
+            0.0000
+            0.0000
+            0.0000
+            0.0000
+            0.0745
+            0.1081
+            0.0370
+            0.1111
+            0.0247
+            0.0444
+            0.0185
+            0.0444
+            0.0556
+            0.0222
+            0.1667
+            0.1111
+            0.0000
+            0.0000
+
+Order of the methods, settings separated by more than 3 standard errors in the paper:
+Study 3, PMM-MFP against MFP, tpr                           34 separated, 0 reversed
+Study 4, PMM-MFP against MFP on the log scale, tpr           5 separated, 0 reversed
+Study 4, PMM-MFP against the Gamma model, tpr                3 separated, 0 reversed
+Study 3, PMM-MFP against MFP, fdr                            8 separated, 0 reversed
+Study 4, PMM-MFP against MFP on the log scale, fdr           0 separated, 0 reversed
+Study 4, PMM-MFP against the Gamma model, fdr                1 separated, 0 reversed
+Study 3, PMM-MFP against MFP, tpr_fn                        32 separated, 0 reversed
+Study 4, PMM-MFP against MFP on the log scale, tpr_fn        5 separated, 0 reversed
+Study 4, PMM-MFP against the Gamma model, tpr_fn             5 separated, 0 reversed
+Study 3, PMM-MFP against MFP, mse                           35 separated, 0 reversed
+Study 4, PMM-MFP against MFP on the log scale, mse           6 separated, 0 reversed
+Study 4, PMM-MFP against the Gamma model, mse                7 separated, 0 reversed

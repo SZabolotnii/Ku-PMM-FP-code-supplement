@@ -19,6 +19,11 @@ COL <- c(ls = "#1F6FEB", pmm = "#D9480F")      # checked for colour-vision defic
 INK <- "#222222"; GRID <- "#DDDDDD"
 sets <- load_sets()
 
+#' One row of Figure 1: Q-Q plot and spread of the residuals.
+#'
+#' @param key name of an element of load_sets().
+#' @param label title of the row.
+#' @return nothing; draws two panels.
 panel_row <- function(key, label) {
   s <- sets[[key]]; d <- s$d; d$resp <- d[[s$y]]
   vars <- c(s$cont, s$bin)
@@ -34,7 +39,8 @@ panel_row <- function(key, label) {
   graphics::abline(0, 1, col = GRID, lwd = 1)
   graphics::points(q, sort(z(e_ls)), pch = 1, cex = 0.55, col = COL[["ls"]])
   graphics::points(q, sort(z(e_pm)), pch = 4, cex = 0.45, col = COL[["pmm"]])
-  graphics::axis(1, col = GRID, col.axis = INK); graphics::axis(2, col = GRID, col.axis = INK, las = 1)
+  graphics::axis(1, col = GRID, col.axis = INK)
+  graphics::axis(2, col = GRID, col.axis = INK, las = 1)
   graphics::mtext(label, side = 3, line = 0.6, adj = 0, font = 2, col = INK, cex = 0.85)
   graphics::legend("topleft", legend = c("Least squares", "PMM2"), pch = c(1, 4),
                    col = COL, bty = "n", text.col = INK, cex = 0.85)
@@ -46,7 +52,8 @@ panel_row <- function(key, label) {
        xlab = "Fitted mean (least squares)", ylab = "Absolute residual", axes = FALSE)
   lw <- stats::lowess(fit, abs(e_ls), f = 0.5)
   graphics::lines(lw, col = INK, lwd = 2)
-  graphics::axis(1, col = GRID, col.axis = INK); graphics::axis(2, col = GRID, col.axis = INK, las = 1)
+  graphics::axis(1, col = GRID, col.axis = INK)
+  graphics::axis(2, col = GRID, col.axis = INK, las = 1)
   graphics::mtext("Spread of the residuals", side = 3, line = 0.6, adj = 0, col = INK, cex = 0.85)
 }
 

@@ -32,7 +32,14 @@ args <- commandArgs(trailingOnly = TRUE)
 out <- if (length(args) >= 1) args[1] else "results/r1/pilot_variance2"
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 
-# fit and diagnostics on the rows `rows` of an analysis
+#' Fit and diagnostics on some rows of an analysis.
+#'
+#' @param X,y design matrix and response.
+#' @param d data frame with the covariates.
+#' @param s element of load_sets().
+#' @param rows rows to use.
+#' @return list: defined; and, if TRUE, the fit f, the tests d1 and d2, standardised
+#'   differences z, ratio_median, and the rule parts adequate and gain.
 evaluate <- function(X, y, d, s, rows) {
   X <- X[rows, , drop = FALSE]; y <- y[rows]; d <- d[rows, , drop = FALSE]
   vars <- c(s$cont, s$bin)

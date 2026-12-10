@@ -24,6 +24,10 @@
 # =============================================================================
 
 #' Central moments of a residual vector and the PMM2 constants derived from them.
+#'
+#' @param e residuals.
+#' @return list: central moments m2, m3, m4; skewness g3; excess kurtosis g4; the
+#'   constant a of the estimating equation; the efficiency factor g2.
 pmm2_moments <- function(e) {
   e  <- e - mean(e)
   m2 <- mean(e^2); m3 <- mean(e^3); m4 <- mean(e^4)
@@ -37,11 +41,21 @@ pmm2_moments <- function(e) {
 }
 
 #' Pseudo-response: least squares on it is the one-step PMM2 estimator.
+#'
+#' @param y response.
+#' @param e least-squares residuals.
+#' @param mom result of pmm2_moments(e).
+#' @return numeric vector, the pseudo-response.
 pmm2_pseudo <- function(y, e, mom = pmm2_moments(e)) {
   y - mom$a * (e^2 - mom$m2)
 }
 
 #' Covariance of the PMM2 coefficients; the first column of X must be the intercept.
+#'
+#' @param X design matrix.
+#' @param s2 residual variance.
+#' @param g2 efficiency factor.
+#' @return covariance matrix of the coefficients.
 pmm2_vcov <- function(X, s2, g2) {
   n <- nrow(X)
   V <- g2 * chol2inv(chol(crossprod(X)))
@@ -51,6 +65,11 @@ pmm2_vcov <- function(X, s2, g2) {
   V
 }
 
+#' Least squares by QR decomposition.
+#'
+#' @param X design matrix; the first column is the intercept.
+#' @param y response.
+#' @return list: coef, resid, rank.
 .ols <- function(X, y) {
   qrX <- qr(X)
   b <- qr.coef(qrX, y)
@@ -58,6 +77,10 @@ pmm2_vcov <- function(X, s2, g2) {
 }
 
 #' One-step PMM2: least squares of the pseudo-response on X.
+#'
+#' @param X design matrix; the first column is the intercept.
+#' @param y response.
+#' @return list: coef, vcov, mom (moments), s2, coef_ols, resid_ols.
 pmm2_onestep <- function(X, y) {
   o   <- .ols(X, y)
   mom <- pmm2_moments(o$resid)
@@ -71,6 +94,13 @@ pmm2_onestep <- function(X, y) {
 #' Fully iterated PMM2 (Newton iterations from least squares, step halving).
 #' Returns the least-squares fit as well, so that both can be compared on the
 #' same design.
+#'
+#' @param X design matrix; the first column is the intercept.
+#' @param y response.
+#' @param max_iter largest number of Newton iterations.
+#' @param tol relative tolerance of the step.
+#' @return list: coef, vcov, mom (moments), s2, converged, iterations, coef_ols,
+#'   vcov_ols, resid_ols, resid.
 pmm2_fit <- function(X, y, max_iter = 50L, tol = 1e-8) {
   X <- as.matrix(X); n <- nrow(X); p <- ncol(X)
   stopifnot(all(X[, 1] == 1))

@@ -47,4 +47,5 @@ set.seed(1); B <- 2000
 bs <- replicate(B, pmm2_moments(sample(f$r, replace = TRUE))$g2)
 say("bootstrap 95% interval for g2_std:", round(quantile(bs, c(.025, .975)), 3))
 print(data.frame(term = colnames(X), wls = f$coef_wls, pmm = f$coef,
-                 se_wls = sqrt(diag(f$vcov_wls)), ratio = f$variance_ratio), digits = 3, row.names = FALSE)
+                 se_wls = sqrt(diag(f$vcov_wls)), ratio = f$variance_ratio),
+      digits = 3, row.names = FALSE)

@@ -26,13 +26,22 @@ cells <- expand.grid(lambda = c(0, 0.1, 0.2, 0.4), n = c(200L, 1000L),
                      law = c("gamma3", "normal"), stringsAsFactors = FALSE)
 z975 <- qnorm(0.975)
 
-# Koenker's studentised Breusch-Pagan statistic: n * R^2 of e^2 on the regressors.
+#' Koenker's studentised Breusch-Pagan statistic: n * R^2 of e^2 on the regressors.
+#' @param X design matrix.
+#' @param e least-squares residuals.
+#' @return p value.
 koenker_p <- function(X, e) {
   u <- e^2; fit <- .ols(X, u)
   r2 <- 1 - sum(fit$resid^2) / sum((u - mean(u))^2)
   stats::pchisq(nrow(X) * r2, df = ncol(X) - 1, lower.tail = FALSE)
 }
 
+#' One replicate of Study 2.
+#'
+#' @param cell one-row data frame with the setting (a row of cells).
+#' @param r replicate number; not used, run_cells() has set the seed.
+#' @return one-row data frame: errors of the slope of log(x) (ls, pmm), coverage
+#'   indicators, rejection by the Koenker test, convergence.
 one_rep <- function(cell, r) {
   n <- cell$n
   x <- runif(n, 0.2, 4)

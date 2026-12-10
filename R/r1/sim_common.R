@@ -40,6 +40,13 @@ rm(.k)
 #   x8  FP2, powers (1, 2)       0.90 * x8 - 0.225 * x8^2   (maximum at x8 = 2)
 MV_TRUTH <- list(x1 = 0, x3 = -1, x5 = 1, x6 = 1, x8 = c(1, 2))
 
+#' Data set of the multivariable mechanism described above.
+#'
+#' @param n,p numbers of observations and of covariates.
+#' @param law name of an element of ERR_LAWS.
+#' @param rho autocorrelation of the copula.
+#' @param sigma standard deviation of the errors.
+#' @return data frame with x1 to xp and y; attributes mu (true mean), cont and bin.
 mv_generate <- function(n, p, law, rho = 0.5, sigma = 1) {
   stopifnot(p >= 10)
   z <- matrix(rnorm(n * p), n, p)
@@ -63,6 +70,11 @@ mv_generate <- function(n, p, law, rho = 0.5, sigma = 1) {
 # Covariate level: a selected covariate is a discovery, true if it is active.
 # Function level: a selected covariate is a true discovery only if its selected
 # powers equal the true ones.
+#' Selection metrics described above.
+#'
+#' @param powers named list of the selected powers of all covariates.
+#' @param truth named list of the true powers of the active covariates.
+#' @return named vector: n_sel, tpr, fdr, f1, the same for exact functions (_fn), all_exact.
 selection_metrics <- function(powers, truth = MV_TRUTH) {
   vars <- names(powers)
   sel <- vapply(powers, length, 1L) > 0
@@ -84,9 +96,22 @@ selection_metrics <- function(powers, truth = MV_TRUTH) {
 # Every (cell, replicate) has its own seed = seed0 + 100000 * cell + rep, so any
 # single replicate can be regenerated alone. Replicate-level output is written
 # to <out_dir>/reps.csv.gz.
+# The environment variable PMMFP_SEED_SHIFT (an integer, default 0) is added to
+# seed0; it gives an independent repetition of a study, see R/r1/seed_check.R.
+#' Run all replicates of all settings, as described above.
+#'
+#' @param cells data frame of settings.
+#' @param reps replicates per setting.
+#' @param one_rep function(cell, r) returning a data frame.
+#' @param out_dir output directory.
+#' @param seed0 first seed of the study.
+#' @param cores number of cores.
+#' @param block replicates per parallel job.
+#' @return the replicates, invisibly; writes reps.csv.gz and run_info.txt.
 run_cells <- function(cells, reps, one_rep, out_dir, seed0, cores = 1L, block = 100L) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   t0 <- proc.time()[["elapsed"]]
+  seed0 <- seed0 + as.integer(Sys.getenv("PMMFP_SEED_SHIFT", "0"))
   # stack data frames whose columns may differ (a failed replicate has only "error")
   stack <- function(lst) {
     lst <- lst[!vapply(lst, is.null, NA)]
@@ -129,21 +154,34 @@ run_cells <- function(cells, reps, one_rep, out_dir, seed0, cores = 1L, block = 
   invisible(out)
 }
 
-# Monte Carlo mean with its standard error.
+#' Monte Carlo mean with its standard error.
+#'
+#' @param x values of the replicates.
+#' @return named vector: est, se, n.
 mc_mean <- function(x) {
   x <- x[is.finite(x)]
   c(est = mean(x), se = stats::sd(x) / sqrt(length(x)), n = length(x))
 }
 
-# Ratio of two variances (paired replicates) with a bootstrap standard error.
+#' Ratio of two variances (paired replicates) with a bootstrap standard error.
+#'
+#' @param num,den values of the replicates, paired.
+#' @param B bootstrap samples.
+#' @return named vector: est, se, n.
 mc_var_ratio <- function(num, den, B = 500L) {
   ok <- is.finite(num) & is.finite(den); num <- num[ok]; den <- den[ok]
   est <- stats::var(num) / stats::var(den)
   n <- length(num)
-  bs <- replicate(B, { i <- sample.int(n, n, replace = TRUE); stats::var(num[i]) / stats::var(den[i]) })
+  bs <- replicate(B, {
+    i <- sample.int(n, n, replace = TRUE)
+    stats::var(num[i]) / stats::var(den[i])
+  })
   c(est = est, se = stats::sd(bs), n = n)
 }
 
+#' Number of cores: PMMFP_CORES if set, otherwise all.
+#'
+#' @return integer.
 sim_cores <- function() {
   k <- suppressWarnings(as.integer(Sys.getenv("PMMFP_CORES", "")))
   if (is.na(k)) k <- suppressWarnings(parallel::detectCores())

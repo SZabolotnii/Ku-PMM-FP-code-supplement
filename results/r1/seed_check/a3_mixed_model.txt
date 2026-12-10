@@ -1,0 +1,51 @@
+Linear mixed models: measure ~ method, random intercepts for setting and for
+data set within setting; reference method: PMM-MFP. Coefficients are differences
+from the reference (other method minus reference).
+
+== f1 ==
+                 Value Std.Error    DF   t-value p-value
+(Intercept)    0.82461   0.02032 12204  40.58453       0
+methodMFP     -0.04688   0.00134 12204 -34.97655       0
+methodMFP+PMM -0.04688   0.00134 12204 -34.97655       0
+
+== f1_fn ==
+                 Value Std.Error    DF   t-value p-value
+(Intercept)    0.43232   0.01586 12204  27.26088       0
+methodMFP     -0.05402   0.00161 12204 -33.62541       0
+methodMFP+PMM -0.05402   0.00161 12204 -33.62541       0
+
+== tpr ==
+                 Value Std.Error    DF   t-value p-value
+(Intercept)    0.82569   0.02613 12204  31.60067       0
+methodMFP     -0.06374   0.00157 12204 -40.47574       0
+methodMFP+PMM -0.06374   0.00157 12204 -40.47574       0
+
+== fdr ==
+                Value Std.Error    DF t-value p-value
+(Intercept)   0.13672   0.01507 12204 9.07059       0
+methodMFP     0.00957   0.00126 12204 7.59697       0
+methodMFP+PMM 0.00957   0.00126 12204 7.59697       0
+
+== tpr_fn ==
+                 Value Std.Error    DF   t-value p-value
+(Intercept)    0.43559   0.01917 12204  22.72756       0
+methodMFP     -0.06302   0.00163 12204 -38.65798       0
+methodMFP+PMM -0.06302   0.00163 12204 -38.65798       0
+
+== fdr_fn ==
+                Value Std.Error    DF  t-value p-value
+(Intercept)   0.54761   0.01114 12204 49.14171       0
+methodMFP     0.03179   0.00198 12204 16.08621       0
+methodMFP+PMM 0.03179   0.00198 12204 16.08621       0
+
+== all_exact ==
+                 Value Std.Error    DF  t-value p-value
+(Intercept)    0.01393   0.00188 12204  7.41236       0
+methodMFP     -0.01016   0.00126 12204 -8.03168       0
+methodMFP+PMM -0.01016   0.00126 12204 -8.03168       0
+
+== log_mse ==
+                 Value Std.Error    DF   t-value p-value
+(Intercept)   -2.88246   0.10654 12204 -27.05443       0
+methodMFP      0.32467   0.00544 12204  59.71654       0
+methodMFP+PMM  0.22172   0.00544 12204  40.78049       0

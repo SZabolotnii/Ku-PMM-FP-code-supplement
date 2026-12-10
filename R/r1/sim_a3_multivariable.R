@@ -33,6 +33,12 @@ cells <- expand.grid(law = names(ERR_LAWS), n = c(150L, 300L, 600L), p = c(10L, 
                      stringsAsFactors = FALSE)
 if (length(args) >= 3) cells <- cells[cells$p == as.integer(args[3]), , drop = FALSE]
 
+#' One replicate of Study 3.
+#'
+#' @param cell one-row data frame with the setting (a row of cells).
+#' @param r replicate number; not used, run_cells() has set the seed.
+#' @return data frame with one row per method: selection metrics, mean squared error,
+#'   run time, flags of the PMM-MFP rounds, estimated g2, selected model.
 one_rep <- function(cell, r) {
   d <- mv_generate(cell$n, cell$p, cell$law)
   mu <- attr(d, "mu"); vars <- setdiff(names(d), "y")
