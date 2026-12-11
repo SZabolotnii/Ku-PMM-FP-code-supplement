@@ -6,7 +6,8 @@ regression with skewed errors" (Biometrical Journal, manuscript 2393115, first r
 Every table, the figure and every number quoted in the text of the manuscript and of
 its supplement is written by the scripts listed here. Nothing is typed by hand. The
 programs, the data and the stored output are also in the public repository
-https://github.com/SZabolotnii/Ku-PMM-FP-code-supplement (tag `r1`).
+https://github.com/SZabolotnii/Ku-PMM-FP-code-supplement (release `v1.1.0`),
+archived at Zenodo, https://doi.org/10.5281/zenodo.25038547.
 
 ## Contents
 
@@ -20,7 +21,7 @@ https://github.com/SZabolotnii/Ku-PMM-FP-code-supplement (tag `r1`).
 | `revision/biomj_r1/make_outputs_r1.sh` | Rebuilds every summary, table, number and the figure from the stored replicates |
 | `revision/biomj_r1/run_seed_check.sh` | Repeats the simulation studies with other seeds |
 | `data/r1/` | The Abalone and the PSA data; sources, terms, checksums and variables in `SOURCE.md` |
-| `results/r1/tables/`, `results/r1/figures/` | Tables 1 to 5 and S1 to S4 as CSV files and Figure 1, under their numbers in the paper |
+| `results/r1/tables/`, `results/r1/figures/` | Tables 1 to 5 and S1 to S5 as CSV files and Figure 1, under their numbers in the paper |
 | `results/r1/` | Stored output: one row per replicate (`reps.csv.gz`), summaries with Monte Carlo standard errors (`summary.csv`), mixed-model comparisons (`mixed_model.txt`), run records (`run_info.txt`), the screenings, the checks, and the repetition with other seeds (`seed_check/`) |
 | `paper/biomj/`, `paper/figs/`, `refs/` | LaTeX sources of the manuscript and of the supplement; the generated tables are `tab_r1_*.tex`, `stab_r1_*.tex` and `numbers_r1.tex` |
 
@@ -120,7 +121,7 @@ does this for the replicates of Study 3 that were dropped because `mfp` did not 
 |---|---|---|
 | Table 1, Table S1 (Study 1) | `sim_a1_efficiency.R`, `summarise.R a1` | `results/r1/a1/summary.csv` |
 | Table 2, Table S2 (Study 2) | `sim_a5_heteroscedastic.R`, `summarise.R a5` | `results/r1/a5/summary.csv` |
-| Table 3, Tables S3 and S4, numbers of Section 3.3 (Study 3) | `sim_a3_multivariable.R`, `summarise.R a3` | `results/r1/a3_summary.csv`, `results/r1/a3_mixed_model.txt` |
+| Table 3, Tables S3 to S5, numbers of Section 3.3 (Study 3) | `sim_a3_multivariable.R`, `summarise.R a3` | `results/r1/a3_summary.csv`, `results/r1/a3_mixed_model.txt` |
 | Table 4, numbers of Section 3.4 (Study 4) | `sim_a4_glm.R`, `summarise.R a4_fixed`, `summarise.R a4_select` | `results/r1/a4_fixed/summary.csv`, `results/r1/a4_select/summary.csv`, `results/r1/a4_select/mixed_model.txt` |
 | Table 5, left block, and Section 4.2 | `data_screen.R` | `results/r1/data_screen/screen.csv`, `coefficients.csv` |
 | Table 5, middle block, and Section 4.3 | `pilot_variance.R`, `checks/pilot_bodyfat_sensitivity.R` | `results/r1/pilot_variance/` |
@@ -131,7 +132,7 @@ does this for the replicates of Study 3 that were dropped because `mfp` did not 
 | Fitted mean at the design centre gains nothing (Corollary 2) | `checks/intercept_check.R` | `results/r1/checks/intercept_check.txt` |
 
 The tables are written by `make_paper_tables.R` from the stored results in the third
-column; `export_tables.R` saves them as `results/r1/tables/Table_1.csv` to `Table_S4.csv`
+column; `export_tables.R` saves them as `results/r1/tables/Table_1.csv` to `Table_S5.csv`
 with the digits printed in the paper, and Figure 1 as `results/r1/figures/Figure_1.pdf`.
 The numbers quoted in Sections 3.3 and 3.4 are the macros of
 `paper/biomj/numbers_r1.tex`.

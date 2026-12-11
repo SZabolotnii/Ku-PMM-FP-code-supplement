@@ -38,7 +38,8 @@ not in this repository.
 
 | Tag | Content |
 |---|---|
-| `v1.0.0` | This content: the first revision (December 2026), archived on Zenodo |
+| `v1.1.0` | This content: the first revision (December 2026), archived on Zenodo |
+| `v1.0.0` | The same programs and results without Table S5 (F1 and exact recovery in Study 3) |
 | `r1` | The same programs and results before the numbered tables, the spot check and the other-seed runs were added (November 2026) |
 | `r0` | The supplement of the first submission and of arXiv:2605.16846v3 (Lean 4 files, stored summaries, the censored examples) |
 

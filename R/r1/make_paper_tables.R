@@ -69,14 +69,14 @@ s5 <- a5[a5$law == "gamma3", ]
 write_tab("tab_r1_a5.tex", "lrrccccccc", a5head, body_rows(s5, a5row))
 write_tab("stab_r1_a5.tex", "lrrccccccc", a5head, body_rows(a5, a5row))
 
-# ---- Tables 3, S3 and S4 (Study 3): multivariable model building ----------------------------
+# ---- Tables 3, S3, S4 and S5 (Study 3): multivariable model building ------------------------
 a3 <- read.csv("results/r1/a3_summary.csv")
 wide <- function(d, by, v) {
   w <- reshape(d[, c(by, "method", v)], idvar = by, timevar = "method", direction = "wide")
   w[order(w$p, w$n, match(w$law, names(LAW))), ]
 }
-a3w <- wide(a3, c("p", "n", "law"), c("reps", "tpr", "fdr", "tpr_fn", "fdr_fn", "all_exact",
-                                      "mse", "mse_se"))
+a3w <- wide(a3, c("p", "n", "law"), c("reps", "tpr", "fdr", "f1", "tpr_fn", "fdr_fn", "f1_fn",
+                                      "all_exact", "mse", "mse_se"))
 a3row <- function(r) rowtex(r$p, r$n, LAW[[r$law]], f3(r$tpr.MFP), f3(r$`tpr.PMM-MFP`),
                             f3(r$fdr.MFP), f3(r$`fdr.PMM-MFP`), f3(r$tpr_fn.MFP),
                             f3(r$`tpr_fn.PMM-MFP`),
@@ -91,6 +91,19 @@ s3 <- a3w[a3w$p %in% c(10, 50) & a3w$n %in% c(150, 300) &
             a3w$law %in% c("normal", "gamma3", "exp"), ]
 write_tab("tab_r1_a3.tex", "rrlccccccccc", a3head, body_rows(s3, a3row))
 write_tab("stab_r1_a3.tex", "rrlccccccccc", a3head, body_rows(a3w, a3row))
+# F1 at both levels, FDR at the level of functions, exact recovery of the whole model
+f1row <- function(r) rowtex(r$p, r$n, LAW[[r$law]], f3(r$f1.MFP), f3(r$`f1.PMM-MFP`),
+                            f3(r$fdr_fn.MFP), f3(r$`fdr_fn.PMM-MFP`),
+                            f3(r$f1_fn.MFP), f3(r$`f1_fn.PMM-MFP`),
+                            f3(r$all_exact.MFP), f3(r$`all_exact.PMM-MFP`))
+f1head <- c(paste("& & & \\multicolumn{2}{c}{$F_1$, covariates} &",
+                  "\\multicolumn{2}{c}{FDR, exact function} &",
+                  "\\multicolumn{2}{c}{$F_1$, exact function} &",
+                  "\\multicolumn{2}{c}{Whole model exact} \\\\"),
+            "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-11}",
+            rowtex("$p$", "$n$", "Error law", "MFP", "PMM-MFP", "MFP", "PMM-MFP", "MFP", "PMM-MFP",
+                   "MFP", "PMM-MFP"))
+write_tab("stab_r1_a3_f1.tex", "rrlcccccccc", f1head, body_rows(a3w, f1row))
 # rounds, stability, fallback, dropped replicates
 pm <- a3[a3$method == "PMM-MFP", ]
 pm <- pm[order(pm$p, pm$n, match(pm$law, names(LAW))), ]

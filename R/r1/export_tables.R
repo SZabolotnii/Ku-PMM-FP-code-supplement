@@ -9,7 +9,7 @@
 # ("Power: MFP"). Figure 1 is copied.
 #
 # Output: results/r1/tables/Table_1.csv ... Table_5.csv,
-#         results/r1/tables/Table_S1.csv ... Table_S4.csv,
+#         results/r1/tables/Table_S1.csv ... Table_S5.csv,
 #         results/r1/figures/Figure_1.pdf
 # Usage (from the top directory):  Rscript --vanilla R/r1/export_tables.R
 # =============================================================================
@@ -22,7 +22,8 @@ TABLE_FILES <- c(
   Table_S1 = "stab_r1_a1.tex",        # Study 1, all sample sizes
   Table_S2 = "stab_r1_a5.tex",        # Study 2, both error laws
   Table_S3 = "stab_r1_a3.tex",        # Study 3, all settings
-  Table_S4 = "stab_r1_a3_proc.tex"    # Study 3, course of PMM-MFP
+  Table_S4 = "stab_r1_a3_proc.tex",   # Study 3, course of PMM-MFP
+  Table_S5 = "stab_r1_a3_f1.tex"      # Study 3, F1 and exact recovery
 )
 
 #' Plain text of a LaTeX table cell.
